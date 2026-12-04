@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Check, ArrowRight } from 'lucide-vue-next'
 import { membershipTiers, memberBenefits } from '~/data/membership'
+import { partners } from '~/data/partners'
 import { site } from '~/data/site'
 
 usePageSeo({
@@ -137,6 +138,21 @@ function parseBenefits(benefits: string[]): ParsedBenefit[] {
               Apply Now<ArrowRight class="w-4 h-4" />
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Members & Partners -->
+    <section id="members-partners" class="w-full bg-background py-20 lg:py-28">
+      <div class="max-w-[100rem] mx-auto px-8 lg:px-16">
+        <div class="text-center mb-12">
+          <h2 class="font-heading text-4xl lg:text-5xl mb-4 text-primary">Our Members &amp; Partners</h2>
+          <p class="font-paragraph text-lg text-secondary-foreground/80 max-w-3xl mx-auto">
+            A selection of the members, partners and sponsors we are proud to work alongside in strengthening UK-Middle East trade, business and policy.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 max-w-[80rem] mx-auto">
+          <PartnerLogo v-for="p in partners" :key="p.name" :partner="p" />
         </div>
       </div>
     </section>
