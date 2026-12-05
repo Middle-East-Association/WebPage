@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Calendar, Clock, MapPin, ArrowRight } from 'lucide-vue-next'
-import { flagshipEvents, upcomingEvents, pastEventImages, type EventCategory } from '~/data/events'
+import { flagshipEvents, upcomingEvents, pastEvents, pastEventImages, type EventCategory } from '~/data/events'
 
 // Badge styling per event category, kept on-brand (purple / gold / cream).
 const categoryBadge: Record<EventCategory, string> = {
@@ -9,6 +9,7 @@ const categoryBadge: Record<EventCategory, string> = {
   'Regional Spotlight': 'bg-secondary text-primary border border-bordersubtle',
   'Conference': 'bg-primary text-primary-foreground',
   'Webinar': 'bg-softaccent/40 text-primary',
+  'Masterclass': 'bg-primary/10 text-primary',
 }
 
 usePageSeo({
@@ -140,10 +141,30 @@ useHead({
       </div>
     </section>
 
-    <!-- Past events gallery -->
+    <!-- Past events -->
     <section class="w-full bg-background py-12 lg:py-16 border-b border-primary/10">
       <div class="max-w-[120rem] mx-auto px-6 lg:px-12 relative">
-        <h2 class="font-heading text-3xl lg:text-4xl mb-12 text-primary">Past Events</h2>
+        <h2 class="font-heading text-3xl lg:text-4xl mb-6 text-primary">Past Events</h2>
+        <p class="font-paragraph text-lg text-primary/70 max-w-2xl mb-10">
+          A selection of the receptions, briefings, panel discussions and flagship dinners the Middle East Association has hosted.
+        </p>
+        <ul class="border-y border-primary/10 divide-y divide-primary/10 mb-16">
+          <li
+            v-for="ev in pastEvents"
+            :key="ev.title + ev.startDate"
+            class="flex flex-col gap-1 py-4 sm:flex-row sm:items-center sm:gap-5"
+          >
+            <div class="flex items-center gap-2 text-sm font-medium text-primary/60 sm:w-32 sm:shrink-0">
+              <Calendar class="w-4 h-4 text-softaccent shrink-0" />
+              <time :datetime="ev.startDate">{{ ev.date }}</time>
+            </div>
+            <h3 class="flex-1 font-heading text-lg text-primary">{{ ev.title }}</h3>
+            <span v-if="ev.location" class="flex items-center gap-1.5 text-sm text-primary/60 sm:justify-end sm:w-64 sm:shrink-0">
+              <MapPin class="w-4 h-4 text-softaccent shrink-0" />{{ ev.location }}
+            </span>
+          </li>
+        </ul>
+        <h3 class="font-heading text-2xl lg:text-3xl mb-8 text-primary">In Pictures</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-4">
           <div v-for="(img, i) in pastEventImages" :key="img" class="overflow-hidden rounded-lg">
             <img
