@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { Globe, Users, Calendar, ArrowUpRight, ChevronRight } from 'lucide-vue-next'
+import { Globe, Users, Calendar, ArrowUpRight, ChevronRight, ArrowRight } from 'lucide-vue-next'
+import { partners } from '~/data/partners'
+
+// A curated selection for the home page; the full list lives on the Membership page.
+const featuredPartners = partners.filter((p) => p.featured)
 
 usePageSeo({
   title: 'UK-Middle East Trade, Business & Policy',
@@ -166,6 +170,50 @@ const getInvolved = [
               class="w-full h-80 object-cover object-top"
             >
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Members & Partners strip -->
+    <section class="w-full bg-secondary py-20 lg:py-28 border-b border-primary/10">
+      <div class="max-w-[120rem] mx-auto px-6 lg:px-12">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-primary uppercase tracking-widest text-xs font-bold mb-4 block">Our Community</span>
+          <h2 class="font-heading text-4xl lg:text-5xl text-secondary-foreground leading-tight">
+            Members &amp; <span class="text-primary italic">Partners</span>
+          </h2>
+          <p class="text-secondary-foreground/70 text-lg leading-relaxed mt-4">
+            A selection of the members and partners we are proud to work alongside in advancing UK-Middle East trade, business and policy.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-5">
+          <component
+            :is="p.url ? 'a' : 'div'"
+            v-for="p in featuredPartners"
+            :key="p.name"
+            :href="p.url"
+            :target="p.url ? '_blank' : undefined"
+            :rel="p.url ? 'noopener noreferrer' : undefined"
+            :title="p.url ? `Visit ${p.name}` : p.name"
+            class="group flex items-center justify-center bg-white border border-secondary-foreground/10 p-5 lg:p-6 transition-all duration-300"
+            :class="p.url ? 'hover:border-primary/40 hover:shadow-md' : 'cursor-default'"
+          >
+            <img
+              :src="p.logo"
+              :alt="`${p.name} logo`"
+              loading="lazy"
+              class="max-h-12 lg:max-h-14 w-auto max-w-full object-contain transition-transform duration-300"
+              :class="p.url ? 'group-hover:scale-[1.04]' : ''"
+            >
+          </component>
+        </div>
+        <div class="text-center mt-12">
+          <NuxtLink
+            to="/membership#members-partners"
+            class="inline-flex items-center gap-1.5 font-paragraph text-base font-semibold text-primary hover:underline"
+          >
+            See more members &amp; partners<ArrowRight class="w-4 h-4" />
+          </NuxtLink>
         </div>
       </div>
     </section>
